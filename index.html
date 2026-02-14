@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f0f5f2">
+  <title>SEAMUN · Links</title>
+  <link rel="icon" href="darktransfinal.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Modern iOS-style theme with richer colors */
+    :root {
+      --bg-primary: #f2f4f8;
+      --bg-secondary: rgba(255, 255, 255, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.72);
+      --bg-elevated: #ffffff;
+      --text-primary: #1c1c1e;
+      --text-secondary: #3a3a3c;
+      --text-tertiary: #8e8e93;
+      --border-color: rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --accent-blue: #007AFF;
+      --accent-green: #34C759;
+      --accent-purple: #AF52DE;
+      --accent-orange: #FF9500;
+      --accent-teal: #5AC8FA;
+      --accent-pink: #FF2D55;
+      --accent-color: var(--accent-blue);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #000000;
+      --bg-secondary: rgba(44, 44, 46, 0.85);
+      --bg-glass: rgba(44, 44, 46, 0.72);
+      --bg-elevated: #1c1c1e;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-tertiary: rgba(255, 255, 255, 0.55);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --accent-blue: #0A84FF;
+      --accent-green: #30D158;
+      --accent-purple: #BF5AF2;
+      --accent-orange: #FF9F0A;
+      --accent-teal: #64D2FF;
+      --accent-pink: #FF375F;
+    }
+
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      line-height: 1.47;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      min-height: 100vh;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem 3rem;
+      padding-bottom: max(3rem, env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Soft gradient orbs - more colorful */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 122, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(175, 82, 222, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 60% 30%, rgba(52, 199, 89, 0.08) 0%, transparent 40%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] body::before {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(10, 132, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(191, 90, 242, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 60% 30%, rgba(48, 209, 88, 0.1) 0%, transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header with integrated theme toggle - always visible */
+    header {
+      background: var(--bg-glass);
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    header:active {
+      transform: scale(0.995);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .title {
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-tertiary);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Theme toggle - iOS-style, always in view */
+    .theme-toggle {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: flex; align-items: center; justify-content: center; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: flex; align-items: center; justify-content: center; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .theme-toggle span:last-child {
+      margin-left: 2px;
+    }
+
+    /* Link list - iOS-style grouped cards */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: block;
+      background: var(--bg-glass);
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      padding-left: 20px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 28px;
+      border-radius: 0 3px 3px 0;
+      background: var(--card-accent, var(--accent-blue));
+    }
+
+    .link-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--card-accent, var(--accent-blue));
+    }
+
+    .link-card:active {
+      transform: scale(0.99);
+    }
+
+    .link-card .label {
+      color: var(--text-tertiary);
+      font-weight: 400;
+      font-size: 0.8125rem;
+      margin-top: 2px;
+    }
+
+    .link-card.card-blue { --card-accent: var(--accent-blue); }
+    .link-card.card-green { --card-accent: var(--accent-green); }
+    .link-card.card-purple { --card-accent: var(--accent-purple); }
+    .link-card.card-orange { --card-accent: var(--accent-orange); }
+    .link-card.card-teal { --card-accent: var(--accent-teal); }
+    .link-card.card-pink { --card-accent: var(--accent-pink); }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .header-logo { height: 40px; }
+      .title { font-size: 1.75rem; }
+      header { padding: 20px 16px; }
+      .link-card { padding: 16px 18px; padding-left: 18px; font-size: 0.9375rem; }
+      .theme-toggle { min-width: 44px; padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <div class="header-brand">
+          <img class="header-logo" src="darktransfinal.png" alt="SEAMUN I Logo" width="44" height="44">
+          <div>
+            <h1 class="title">SEAMUNs</h1>
+            <p class="subtitle">Links</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="icon-sun" aria-hidden="true">☀️</span>
+        <span class="icon-moon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <nav class="links">
+      <a href="https://seamuns.site" class="link-card card-blue" target="_blank" rel="noopener noreferrer">
+        SEAMUN Site
+        <div class="label">seamuns.site</div>
+      </a>
+      <a href="https://forms.gle/JqdmToPhzMubKJfN7" class="link-card card-pink" target="_blank" rel="noopener noreferrer">
+        Expression of Interest
+        <div class="label">SEAMUN I 2027</div>
+      </a>
+      <a href="https://seamunnotes.com" class="link-card card-green" target="_blank" rel="noopener noreferrer">
+        Note Passing Site
+        <div class="label">seamunnotes</div>
+      </a>
+      <a href="https://thedashboard.seamuns.site" class="link-card card-purple" target="_blank" rel="noopener noreferrer">
+        Dashboard
+        <div class="label">thedashboard.seamuns.site</div>
+      </a>
+      <a href="https://forms.gle/UjSBFFS6Y2oAcogPA" class="link-card card-orange" target="_blank" rel="noopener noreferrer">
+        FWC Topic Interest
+        <div class="label">Google Form</div>
+      </a>
+      <a href="https://forms.gle/dKEGKJmLbT86YHqU9" class="link-card card-teal" target="_blank" rel="noopener noreferrer">
+        SMT Application
+        <div class="label">Google Form</div>
+      </a>
+    </nav>
+
+    <footer>
+      <p><a href="https://seamuns.site">seamuns.site</a> · One link, many destinations</p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('themeToggle');
+      const label = toggle && toggle.querySelector('.theme-label');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function setThemeColor() {
+        if (metaTheme) metaTheme.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#000000' : '#f2f4f8');
+      }
+      function updateLabel() {
+        if (label) label.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+      }
+      var stored = localStorage.getItem('seamun-links-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      setThemeColor();
+      updateLabel();
+      if (toggle) {
+        toggle.addEventListener('click', function() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+          localStorage.setItem('seamun-links-theme', isDark ? 'light' : 'dark');
+          setThemeColor();
+          updateLabel();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
